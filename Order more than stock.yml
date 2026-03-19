@@ -14,7 +14,7 @@ http:
     data: |-
       {
         "itemId": 2,
-        "quantity": 3
+        "quantity": 99
       }
   auth: inherit
 
