@@ -1,0 +1,43 @@
+info:
+  name: Menu
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{baseUrl}}/menu"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Verify ID 1 price and stock", function() {
+          const data = res.getBody();
+          
+          const item = data.find(i => i.id === 1);
+          
+          expect(item).to.be.an('object', 'Item with ID 1 not found');
+          
+          expect(item.name).to.equal("Tom Yum Noodles");
+          expect(item.price).to.equal(50);
+          expect(item.stock).to.equal(2);
+        });
+
+        test("Verify ID 2 price and stock", function() {
+          const data = res.getBody();
+          
+          const item = data.find(i => i.id === 2);
+          
+          expect(item).to.be.an('object', 'Item with ID 1 not found');
+          
+          expect(item.name).to.equal("Fried Rice");
+          expect(item.price).to.equal(45);
+          expect(item.stock).to.equal(1);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
